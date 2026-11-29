@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 800" font-family="Arial, Helvetica, sans-serif" font-size="13">
+<rect width="1100" height="800" fill="#fff"/>
+<text x="20" y="30" font-size="20" font-weight="bold">titon-mvhr wiring (Titon HRV1.6 Q Plus HMB)</text>
+<text x="20" y="50" fill="#555">Low voltage only. Relay contacts are volt-free. The only mains-related part is the relay board's own supply.</text>
+
+<rect x="30" y="70" width="380" height="330" rx="8" fill="#eef4ff" stroke="#235"/>
+<text x="45" y="94" font-weight="bold" font-size="15">ESP32 4-relay board</text>
+<text x="45" y="111" fill="#555">Fasizi ESP32-WROOM-32E, own DC supply (7-30 V)</text>
+<g stroke="#235" fill="#fff">
+<rect x="45" y="130" width="250" height="44"/><rect x="45" y="186" width="250" height="44"/><rect x="45" y="242" width="250" height="44"/><rect x="45" y="298" width="250" height="44"/>
+</g>
+<text x="55" y="150">Relay 1 (GPIO32): S1, NO contact</text><text x="55" y="206">Relay 2 (GPIO33): S2, NO contact</text>
+<text x="55" y="262">Relay 3 (GPIO25): S3, NO contact</text><text x="55" y="318">Relay 4 (GPIO26): Aura-T power</text>
+<text x="55" y="166" fill="#555">COM to S1 common</text><text x="55" y="222" fill="#555">COM to S2 common</text>
+<text x="55" y="278" fill="#555">COM to S3 common</text><text x="55" y="334" fill="#555">COM / NC in the Aura-T 12V feed</text>
+<text x="45" y="360" fill="#a00" font-weight="bold">All relays open at boot; NC leaves the</text><text x="45" y="376" fill="#a00" font-weight="bold">Aura-T powered on any failure.</text>
+<text x="45" y="392" fill="#555">LED GPIO23. Wi-Fi / MQTT to Home Assistant.</text>
+
+<rect x="620" y="70" width="440" height="230" rx="8" fill="#fff6e8" stroke="#650"/>
+<text x="635" y="94" font-weight="bold" font-size="15">Titon unit switch terminals (volt-free)</text>
+<text x="665" y="126">S1 (SW1), function in reg 330</text><text x="665" y="148" fill="#555">S1 common</text>
+<text x="665" y="184">S2 (SW2), function in reg 331</text><text x="665" y="206" fill="#555">S2 common</text>
+<text x="665" y="242">S3 (SW3), function in reg 332</text><text x="665" y="264" fill="#555">S3 common</text>
+<g fill="#c60"><circle cx="640" cy="122" r="5"/><circle cx="640" cy="144" r="5"/><circle cx="640" cy="180" r="5"/><circle cx="640" cy="202" r="5"/><circle cx="640" cy="238" r="5"/><circle cx="640" cy="260" r="5"/></g>
+<g stroke="#c60" stroke-width="2" fill="none">
+<path d="M295 152 H430 V122 H640"/><path d="M295 168 H450 V144 H640" stroke-dasharray="6 3"/>
+<path d="M295 208 H470 V180 H640"/><path d="M295 224 H490 V202 H640" stroke-dasharray="6 3"/>
+<path d="M295 264 H510 V238 H640"/><path d="M295 280 H530 V260 H640" stroke-dasharray="6 3"/>
+</g>
+<text x="635" y="322" fill="#a00">Confirm the terminal names on the unit before connecting.</text>
+<text x="635" y="340" fill="#555">Solid = NO contact, dashed = COM.</text><text x="635" y="358" fill="#555">Firmware closes only one of S1-S3 at a time.</text>
+
+<rect x="30" y="440" width="380" height="150" rx="8" fill="#effaf0" stroke="#252"/>
+<text x="45" y="464" font-weight="bold" font-size="15">MAX3485 module (3.3 V)</text>
+<text x="45" y="488">VCC = 3V3, GND = ESP GND</text>
+<text x="45" y="508">RO to GPIO16, DI to GPIO17</text>
+<text x="45" y="528">DE and /RE tied together to GPIO27</text>
+<text x="45" y="548">10k pull-down on that node to GND</text>
+<text x="45" y="570" fill="#555">No termination, no bias resistors.</text>
+
+<rect x="620" y="440" width="440" height="150" rx="8" fill="#fff" stroke="#333"/>
+<text x="635" y="464" font-weight="bold" font-size="15">Titon J9 (RS-485 bus)</text>
+<text x="665" y="490" fill="#a00" font-weight="bold">12V: not connected to the ESP or module</text>
+<text x="665" y="514">A</text><text x="665" y="538">B</text><text x="665" y="562">0V (common)</text>
+<g fill="#252"><circle cx="640" cy="510" r="5"/><circle cx="640" cy="534" r="5"/><circle cx="640" cy="558" r="5"/></g>
+<g stroke="#252" stroke-width="2" fill="none"><path d="M410 510 H640"/><path d="M410 534 H640"/><path d="M410 558 H640"/></g>
+<text x="420" y="504" fill="#252" font-size="12">A</text><text x="420" y="528" fill="#252" font-size="12">B</text><text x="420" y="552" fill="#252" font-size="12">0V to module GND</text>
+<text x="635" y="582" fill="#555" font-size="12">No frames? Swap A/B, check 0V. 1200 baud 8N1.</text>
+
+<rect x="30" y="630" width="1030" height="140" rx="8" fill="#fff0f0" stroke="#a00"/>
+<text x="45" y="654" font-weight="bold" font-size="15" fill="#a00">Relay 4 (Aura-T power cut)</text>
+<text x="45" y="678">Break only the Aura-T 12V feed:  unit 12V  to  relay 4 COM;  relay 4 NC  to  Aura-T 12V.  Aura-T 0V stays connected.</text>
+<text x="45" y="698">Energised means Aura-T unpowered, so the bus goes quiet and the ESP can transmit. Default cut 2 min, hard maximum 5 min.</text>
+<text x="45" y="718">Never power the ESP or the module from J9 12V. Transmit only with relay 4 energised (see README).</text>
+<text x="45" y="744" fill="#a00" font-weight="bold">Not yet confirmed: the exact point where the Aura-T 12V feed is broken. Check on the unit before wiring.</text>
+</svg>

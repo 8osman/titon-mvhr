@@ -44,6 +44,10 @@ RO to GPIO16, DI to GPIO17, DE and /RE tied together to GPIO27 with a 10k pull-d
 Relay 4 should switch only the Aura-T supply through NC/COM so every failure leaves it powered.
 Fasizi ESP32 4-Channel Relay Module with WiFi/Bluetooth IoT Development Board AC220V/DC5-30V ESP32-WROOM-32E
 
+![Wiring diagram](docs/wiring.svg)
+
+Wiring diagram: `docs/wiring.svg` (PNG copy `docs/wiring.png`). The Aura-T 12V break point and the unit's switch terminal names are marked there as still to be confirmed.
+
 ## Build and flash
 1. Install Arduino or PlatformIO with the ESP32 core and the **PubSubClient** library. Board: ESP32 Dev Module.
 2. `cp secrets.h.example secrets.h` and fill in Wi-Fi, MQTT and OTA password. `secrets.h` is git-ignored.
