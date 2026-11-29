@@ -46,7 +46,7 @@ Fasizi ESP32 4-Channel Relay Module with WiFi/Bluetooth IoT Development Board AC
 
 ![Wiring diagram](docs/wiring.svg)
 
-Wiring diagram: `docs/wiring.svg` (PNG copy `docs/wiring.png`). The Aura-T 12V break point and the unit's switch terminal names are marked there as still to be confirmed.
+Wiring diagram: `docs/wiring.svg` (PNG copy `docs/wiring.png`). It is an original drawing; for the unit's own terminal layout see the Titon HRV1.6 Q Plus HMB (TP409HMB) installation manual, "Wiring" section (J9: 12V, A, B, 0V). The Aura-T 12V break point and the unit's switch terminal names are marked there as still to be confirmed.
 
 ## Build and flash
 1. Install Arduino or PlatformIO with the ESP32 core and the **PubSubClient** library. Board: ESP32 Dev Module.
