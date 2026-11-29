@@ -39,7 +39,7 @@
 <text x="45" y="570" fill="#555">No termination, no bias resistors.</text>
 
 <rect x="620" y="440" width="440" height="150" rx="8" fill="#fff" stroke="#333"/>
-<text x="635" y="464" font-weight="bold" font-size="15">Titon J9 (RS-485 bus)</text>
+<text x="635" y="464" font-weight="bold" font-size="15">Titon J9 (RS-485 bus), terminals 12V, A, B, 0V in that order</text>
 <text x="665" y="490" fill="#a00" font-weight="bold">12V: not connected to the ESP or module</text>
 <text x="665" y="514">A</text><text x="665" y="538">B</text><text x="665" y="562">0V (common)</text>
 <g fill="#252"><circle cx="640" cy="510" r="5"/><circle cx="640" cy="534" r="5"/><circle cx="640" cy="558" r="5"/></g>
