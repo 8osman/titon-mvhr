@@ -11,26 +11,24 @@
 </g>
 <text x="55" y="150">Relay 1 (GPIO32): S1, NO contact</text><text x="55" y="206">Relay 2 (GPIO33): S2, NO contact</text>
 <text x="55" y="262">Relay 3 (GPIO25): S3, NO contact</text><text x="55" y="318">Relay 4 (GPIO26): Aura-T power</text>
-<text x="55" y="166" fill="#555">COM joined to switch common</text><text x="55" y="222" fill="#555">COM joined to switch common</text>
-<text x="55" y="278" fill="#555">COM joined to switch common</text><text x="55" y="334" fill="#555">COM / NC in the Aura-T 12V feed</text>
+<text x="55" y="166" fill="#555">COM to S1 common</text><text x="55" y="222" fill="#555">COM to S2 common</text>
+<text x="55" y="278" fill="#555">COM to S3 common</text><text x="55" y="334" fill="#555">COM / NC in the Aura-T 12V feed</text>
 <text x="45" y="360" fill="#a00" font-weight="bold">All relays open at boot; NC leaves the</text><text x="45" y="376" fill="#a00" font-weight="bold">Aura-T powered on any failure.</text>
 <text x="45" y="392" fill="#555">LED GPIO23. Wi-Fi / MQTT to Home Assistant.</text>
 
-<rect x="620" y="70" width="440" height="190" rx="8" fill="#fff6e8" stroke="#650"/>
+<rect x="620" y="70" width="440" height="230" rx="8" fill="#fff6e8" stroke="#650"/>
 <text x="635" y="94" font-weight="bold" font-size="15">Titon unit switch terminals (volt-free)</text>
-<text x="665" y="130">S1 (SW1), function in reg 330</text>
-<text x="665" y="166">S2 (SW2), function in reg 331</text>
-<text x="665" y="202">S3 (SW3), function in reg 332</text>
-<text x="665" y="238">Switch common</text>
-<g fill="#c60"><circle cx="640" cy="126" r="5"/><circle cx="640" cy="162" r="5"/><circle cx="640" cy="198" r="5"/><circle cx="640" cy="234" r="5"/></g>
+<text x="665" y="126">S1 (SW1), function in reg 330</text><text x="665" y="148" fill="#555">S1 common</text>
+<text x="665" y="184">S2 (SW2), function in reg 331</text><text x="665" y="206" fill="#555">S2 common</text>
+<text x="665" y="242">S3 (SW3), function in reg 332</text><text x="665" y="264" fill="#555">S3 common</text>
+<g fill="#c60"><circle cx="640" cy="122" r="5"/><circle cx="640" cy="144" r="5"/><circle cx="640" cy="180" r="5"/><circle cx="640" cy="202" r="5"/><circle cx="640" cy="238" r="5"/><circle cx="640" cy="260" r="5"/></g>
 <g stroke="#c60" stroke-width="2" fill="none">
-<path d="M295 152 H470 V126 H640"/>
-<path d="M295 208 H490 V162 H640"/>
-<path d="M295 264 H510 V198 H640"/>
-<path d="M295 168 H450 V234 H640" stroke-dasharray="6 3"/>
+<path d="M295 152 H430 V122 H640"/><path d="M295 168 H450 V144 H640" stroke-dasharray="6 3"/>
+<path d="M295 208 H470 V180 H640"/><path d="M295 224 H490 V202 H640" stroke-dasharray="6 3"/>
+<path d="M295 264 H510 V238 H640"/><path d="M295 280 H530 V260 H640" stroke-dasharray="6 3"/>
 </g>
-<text x="635" y="280" fill="#a00">Confirm the terminal names on the unit before connecting.</text>
-<text x="635" y="298" fill="#555">Firmware closes only one of S1-S3 at a time.</text>
+<text x="635" y="322" fill="#a00">Confirm the terminal names on the unit before connecting.</text>
+<text x="635" y="340" fill="#555">Solid = NO contact, dashed = COM.</text><text x="635" y="358" fill="#555">Firmware closes only one of S1-S3 at a time.</text>
 
 <rect x="30" y="440" width="380" height="150" rx="8" fill="#effaf0" stroke="#252"/>
 <text x="45" y="464" font-weight="bold" font-size="15">MAX3485 module (3.3 V)</text>
